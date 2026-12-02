@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Stil Keşif Testi</title>
+  <style>
+    :root {
+      --bg: #fdf7f2;
+      --card: #ffffff;
+      --ink: #2b211e;
+      --muted: #7c6b64;
+      --line: #efe3da;
+      --rose: #e37b89;
+      --peach: #f3b59b;
+      --lavender: #b9a4de;
+      --mint: #89c9b0;
+      --shadow: 0 16px 38px rgba(64, 42, 34, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(243, 181, 155, 0.28), transparent 42%),
+        radial-gradient(circle at 90% 12%, rgba(185, 164, 222, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 94%, rgba(137, 201, 176, 0.2), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    }
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 24px;
+    }
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* Menu / Home */
+    .hero-card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #f8ece6;
+      color: #9e5a5a;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-card h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.22;
+      margin: 0 0 8px;
+    }
+    .hero-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .total-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #faf3ee;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .group-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 14px 4px 10px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+    .cat-card {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(64, 42, 34, 0.06);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .cat-card:active { transform: scale(0.97); }
+    .cat-cover {
+      position: relative;
+      width: 100%;
+      height: 126px;
+      background: #f8f3ef;
+      overflow: hidden;
+    }
+    .cat-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cat-done-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #237a52;
+      color: #fff;
+    }
+    .cat-body {
+      padding: 10px 12px 12px;
+    }
+    .cat-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .cat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .mini-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #efe3da;
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--peach), var(--rose), var(--lavender));
+      border-radius: 999px;
+    }
+
+    /* Progress */
+    .progress-wrap { margin-bottom: 10px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: #efe4dc;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--peach), var(--rose), var(--lavender));
+      transition: width 0.25s ease;
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-shell {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      max-height: 62dvh;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+    .card-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fbf8f6;
+      pointer-events: none;
+    }
+    .cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f4038;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(43, 33, 30, 0.62);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .swipe-stamp {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Rate buttons */
+    .rate-area {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 12px 10px 10px;
+      box-shadow: 0 8px 24px rgba(64, 42, 34, 0.05);
+    }
+    .rate-prompt {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+    .rate-btn {
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 11px 4px 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.08s ease;
+    }
+    .rate-btn:active { transform: scale(0.94); }
+    .rate-btn .num { font-size: 19px; font-weight: 800; line-height: 1; }
+    .rate-btn .lbl { font-size: 10px; font-weight: 700; line-height: 1.15; text-align: center; }
+
+    .r1 { background: #fbe8e8; color: #9f3a41; border-color: #f4cccc; }
+    .r2 { background: #fcefe6; color: #9c572b; border-color: #f6d9c4; }
+    .r3 { background: #fdf6df; color: #8c6c1f; border-color: #f3e2ae; }
+    .r4 { background: #e8f6ee; color: #226b48; border-color: #c5ebd5; }
+    .r5 { background: #f3e8fb; color: #6c3a94; border-color: #dfc6f6; }
+
+    /* Panel / Export */
+    .panel {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin: auto 0;
+      text-align: center;
+    }
+    .panel h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      margin: 0 0 10px;
+    }
+    .panel p { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #df7584, #be8cd6);
+      box-shadow: 0 10px 24px rgba(212, 117, 146, 0.25);
+      cursor: pointer;
+    }
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .stat-box {
+      background: #faf3ee;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 6px;
+    }
+    .stat-box strong { display: block; font-size: 20px; }
+    .stat-box span { font-size: 11px; color: var(--muted); }
+    .cat-breakdown {
+      text-align: left;
+      background: #faf6f3;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .cat-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed #eadfd6;
+    }
+    .cat-breakdown-row:last-child { border-bottom: none; }
+    .code-box {
+      width: 100%;
+      height: 76px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #faf7f5;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #5b4c45;
+      resize: none;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #2b211e;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 40;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 12, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .lightbox img { max-width: 100%; max-height: 92dvh; border-radius: 16px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">Stil Keşif</div>
+      <div class="top-actions">
+        <button id="backCatsBtn" class="icon-btn hidden">← Kategoriler</button>
+        <button id="undoBtn" class="icon-btn hidden">↩ Geri Al</button>
+        <button id="exportTopBtn" class="icon-btn">Sonuçlar (<span id="topRatedCount">0</span>)</button>
+      </div>
+    </div>
+
+    <div id="progressWrap" class="progress-wrap hidden">
+      <div class="progress-meta">
+        <span id="progressCount">0 / 0</span>
+        <span id="progressEta">~0 dk kaldı</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+
+    <!-- HOME / CATEGORY PICKER -->
+    <section id="homeScreen">
+      <div class="hero-card">
+        <div class="eyebrow">Kişisel Zevk Testi</div>
+        <h1>Önce bir kategori seç</h1>
+        <p>
+          İstediğin kategoriden başlayabilirsin! Marka ve fiyat gizli — sadece ilk bakışta
+          <strong>1 (Hiç değil)</strong> ile <strong>5 (Bayıldım)</strong> arası puanla.
+          Her cevabın telefonunda anında kaydedilir, istediğin zaman ara verip devam edebilirsin.
+        </p>
+        <div class="total-pill">
+          <span>Toplam Puanlanan</span>
+          <span id="homeTotalText">0 / 0</span>
+        </div>
+      </div>
+
+      <div id="categoryGroups"></div>
+
+      <div style="margin-top:16px;">
+        <button id="homeExportBtn" class="primary-btn">Sonuçları İndir / Gönder</button>
+      </div>
+    </section>
+
+    <!-- RATING STAGE -->
+    <section id="stageScreen" class="stage hidden">
+      <div id="cardShell" class="card-shell">
+        <span id="catTag" class="cat-tag">Kategori</span>
+        <img id="productImg" src="" alt="Ürün fotoğrafı" />
+        <span id="zoomBtn" class="zoom-hint">Yakınlaştır</span>
+        <div id="swipeStamp" class="swipe-stamp"></div>
+      </div>
+
+      <div class="rate-area">
+        <div class="rate-prompt">İlk hissine göre puanla (veya sağa / sola kaydır)</div>
+        <div class="rate-grid">
+          <button class="rate-btn r1" data-score="1"><span class="num">1</span><span class="lbl">Hiç değil</span></button>
+          <button class="rate-btn r2" data-score="2"><span class="num">2</span><span class="lbl">Pek değil</span></button>
+          <button class="rate-btn r3" data-score="3"><span class="num">3</span><span class="lbl">İdare eder</span></button>
+          <button class="rate-btn r4" data-score="4"><span class="num">4</span><span class="lbl">Beğendim</span></button>
+          <button class="rate-btn r5" data-score="5"><span class="num">5</span><span class="lbl">Bayıldım</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPORT / SUMMARY SCREEN -->
+    <section id="exportScreen" class="panel hidden">
+      <div class="eyebrow" id="exportEyebrow">Sonuçların Hazır</div>
+      <h1 id="exportTitle">Puanların Kaydedildi!</h1>
+      <p id="exportSub">Tüm puanların ve eşleşen ürün görselleri cihazında güvenle saklandı. Aşağıdan dosya olarak indirip ya da kodu kopyalayıp gönderebilirsin.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box"><strong id="statTotal">0</strong><span>Puanlanan</span></div>
+        <div class="stat-box"><strong id="statAvg">0.0</strong><span>Ortalama</span></div>
+        <div class="stat-box"><strong id="statLoved">0</strong><span>4-5 Puan</span></div>
+      </div>
+
+      <div id="catBreakdown" class="cat-breakdown"></div>
+
+      <button id="downloadBtn" class="primary-btn">Sonuç Dosyasını İndir (puanlar.json)</button>
+      <button id="copyBtn" class="secondary-btn">Sonuç Kodunu Kopyala (WhatsApp için)</button>
+      <button id="returnHomeBtn" class="secondary-btn">← Kategorilere Dön & Devam Et</button>
+
+      <textarea id="exportPreview" class="code-box" readonly></textarea>
+    </section>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightboxImg" src="" alt="Yakın görünüm" />
+  </div>
+
+  <script src="./categories_index.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "hediye_secici_ratings_v2";
+      const ORDER_PREFIX = "hediye_secici_order_v2_";
+
+      const categories = Array.isArray(window.CATEGORIES_INDEX) ? window.CATEGORIES_INDEX : [];
+      const catBySlug = new Map(categories.map((c) => [c.slug, c]));
+      window.CATEGORY_ITEMS = window.CATEGORY_ITEMS || {};
+
+      function loadRatings() {
+        try {
+          const obj = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return obj && typeof obj === "object" ? obj : {};
+        } catch (_) {
+          return {};
+        }
+      }
+      function saveRatings(obj) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+
+      let ratings = loadRatings();
+      let activeSlug = null;
+      let activeOrder = [];
+      let activeMap = new Map();
+      let historyStack = [];
+
+      const homeScreen = document.getElementById("homeScreen");
+      const stageScreen = document.getElementById("stageScreen");
+      const exportScreen = document.getElementById("exportScreen");
+      const progressWrap = document.getElementById("progressWrap");
+      const backCatsBtn = document.getElementById("backCatsBtn");
+      const undoBtn = document.getElementById("undoBtn");
+      const exportTopBtn = document.getElementById("exportTopBtn");
+      const topRatedCount = document.getElementById("topRatedCount");
+      const cardShell = document.getElementById("cardShell");
+      const catTag = document.getElementById("catTag");
+      const productImg = document.getElementById("productImg");
+      const swipeStamp = document.getElementById("swipeStamp");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function countRatedInCategory(slug) {
+        let n = 0;
+        for (const v of Object.values(ratings)) {
+          if (v && v.category_slug === slug) n++;
+        }
+        return n;
+      }
+
+      function updateTopCounter() {
+        topRatedCount.textContent = String(Object.keys(ratings).length);
+      }
+
+      function loadCategoryScript(cat) {
+        return new Promise((resolve, reject) => {
+          if (Array.isArray(window.CATEGORY_ITEMS[cat.slug])) {
+            return resolve(window.CATEGORY_ITEMS[cat.slug]);
+          }
+          const s = document.createElement("script");
+          s.src = cat.data_file;
+          s.onload = () => resolve(window.CATEGORY_ITEMS[cat.slug] || []);
+          s.onerror = () => reject(new Error("Kategori yüklenemedi: " + cat.name));
+          document.body.appendChild(s);
+        });
+      }
+
+      function getStableOrder(slug, items) {
+        const ids = items.map((p) => p.id);
+        const key = ORDER_PREFIX + slug;
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (Array.isArray(saved) && saved.length === ids.length) {
+            const set = new Set(ids);
+            if (saved.every((id) => set.has(id))) return saved;
+          }
+        } catch (_) {}
+        const shuffled = ids.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        try { localStorage.setItem(key, JSON.stringify(shuffled)); } catch (_) {}
+        return shuffled;
+      }
+
+      function renderHome() {
+        activeSlug = null;
+        homeScreen.classList.remove("hidden");
+        stageScreen.classList.add("hidden");
+        exportScreen.classList.add("hidden");
+        progressWrap.classList.add("hidden");
+        backCatsBtn.classList.add("hidden");
+        undoBtn.classList.add("hidden");
+
+        updateTopCounter();
+        const totalCatalog = categories.reduce((a, c) => a + c.count, 0);
+        const totalRated = Object.keys(ratings).length;
+        document.getElementById("homeTotalText").textContent = `${totalRated} / ${totalCatalog}`;
+
+        const groups = {};
+        for (const c of categories) {
+          const g = c.group || "Kategoriler";
+          (groups[g] = groups[g] || []).push(c);
+        }
+
+        const container = document.getElementById("categoryGroups");
+        container.innerHTML = "";
+        for (const [gName, list] of Object.entries(groups)) {
+          const h = document.createElement("div");
+          h.className = "group-title";
+          h.textContent = gName;
+          container.appendChild(h);
+
+          const grid = document.createElement("div");
+          grid.className = "cat-grid";
+          for (const cat of list) {
+            const done = countRatedInCategory(cat.slug);
+            const pct = Math.min(100, Math.round((done / Math.max(cat.count, 1)) * 100));
+            const card = document.createElement("button");
+            card.className = "cat-card";
+            card.innerHTML = `
+              <div class="cat-cover">
+                <img src="${cat.cover}" loading="lazy" alt="${cat.name}" />
+                ${done >= cat.count ? '<span class="cat-done-badge">✓ Bitti</span>' : ""}
+              </div>
+              <div class="cat-body">
+                <div class="cat-name">${cat.name}</div>
+                <div class="cat-sub">${done} / ${cat.count} puanlandı</div>
+                <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+            card.addEventListener("click", () => openCategory(cat.slug));
+            grid.appendChild(card);
+          }
+          container.appendChild(grid);
+        }
+      }
+
+      async function openCategory(slug) {
+        const cat = catBySlug.get(slug);
+        if (!cat) return;
+        showToast(`${cat.name} yükleniyor...`);
+        try {
+          const items = await loadCategoryScript(cat);
+          activeSlug = slug;
+          activeMap = new Map(items.map((p) => [p.id, p]));
+          activeOrder = getStableOrder(slug, items);
+          historyStack = activeOrder.filter((id) => ratings[id] != null);
+          renderStage();
+        } catch (err) {
+          showToast("Yüklenemedi, tekrar dene.");
+        }
+      }
+
+      function getRemainingInActive() {
+        return activeOrder.filter((id) => ratings[id] == null);
+      }
+
+      function preloadNext(remaining) {
+        for (let i = 1; i <= 3 && i < remaining.length; i++) {
+          const it = activeMap.get(remaining[i]);
+          if (it) {
+            const im = new Image();
+            im.src = it.image;
+          }
+        }
+      }
+
+      function renderStage() {
+        const cat = catBySlug.get(activeSlug);
+        const remaining = getRemainingInActive();
+        const doneCount = activeOrder.length - remaining.length;
+
+        if (remaining.length === 0) {
+          renderExport(`${cat.name} Tamamlandı!`, `${cat.name} kategorisindeki tüm ${activeOrder.length} ürünü puanladın. Başka bir kategori seçebilir veya sonuçları hemen gönderebilirsin.`);
+          return;
+        }
+
+        homeScreen.classList.add("hidden");
+        exportScreen.classList.add("hidden");
+        stageScreen.classList.remove("hidden");
+        progressWrap.classList.remove("hidden");
+        backCatsBtn.classList.remove("hidden");
+        undoBtn.classList.remove("hidden");
+        undoBtn.disabled = historyStack.length === 0;
+        updateTopCounter();
+
+        const pct = Math.round((doneCount / Math.max(activeOrder.length, 1)) * 100);
+        const etaMin = Math.max(1, Math.ceil((remaining.length * 2.2) / 60));
+        document.getElementById("progressCount").textContent = `${cat.name}: ${doneCount} / ${activeOrder.length} (%${pct})`;
+        document.getElementById("progressEta").textContent = `~${etaMin} dk kaldı`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+
+        const current = activeMap.get(remaining[0]);
+        catTag.textContent = current.category;
+        productImg.src = current.image;
+        cardShell.style.transform = "translateX(0px) rotate(0deg)";
+        cardShell.style.opacity = "1";
+        swipeStamp.style.opacity = "0";
+        preloadNext(remaining);
+      }
+
+      function recordScore(score) {
+        const remaining = getRemainingInActive();
+        if (remaining.length === 0) return;
+        const id = remaining[0];
+        const item = activeMap.get(id);
+        ratings[id] = {
+          id,
+          category: item.category,
+          category_slug: item.category_slug,
+          image: item.image,
+          score: Number(score),
+          ts: Date.now(),
+        };
+        historyStack.push(id);
+        saveRatings(ratings);
+
+        const doneCount = activeOrder.length - (remaining.length - 1);
+        if (doneCount > 0 && doneCount < activeOrder.length && doneCount % 25 === 0) {
+          showToast(`Harika! ${item.category}: ${doneCount}/${activeOrder.length}`);
+        }
+
+        const dir = score >= 4 ? 1 : score <= 2 ? -1 : 0;
+        cardShell.style.transform = `translateX(${dir * 70}px) rotate(${dir * 5}deg)`;
+        cardShell.style.opacity = "0.25";
+        setTimeout(renderStage, 115);
+      }
+
+      function buildExportPayload() {
+        const list = Object.values(ratings).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        return {
+          version: 2,
+          exported_at: new Date().toISOString(),
+          rated_count: list.length,
+          ratings: list,
+        };
+      }
+
+      function renderExport(customTitle, customSub) {
+        homeScreen.classList.add("hidden");
+        stageScreen.classList.add("hidden");
+        exportScreen.classList.remove("hidden");
+        progressWrap.classList.add("hidden");
+        backCatsBtn.classList.remove("hidden");
+        undoBtn.classList.add("hidden");
+        updateTopCounter();
+
+        const payload = buildExportPayload();
+        const scores = payload.ratings.map((r) => r.score);
+        const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+        const loved = scores.filter((s) => s >= 4).length;
+
+        document.getElementById("exportTitle").textContent = customTitle || "Puanların Hazır!";
+        document.getElementById("exportSub").textContent =
+          customSub ||
+          "Şimdiye kadar puanladığın tüm kategoriler ve eşleşen görseller hazır. İndirip veya kopyalayıp gönderebilirsin.";
+        document.getElementById("statTotal").textContent = String(scores.length);
+        document.getElementById("statAvg").textContent = avg.toFixed(1);
+        document.getElementById("statLoved").textContent = String(loved);
+
+        // Kategori kırılımı
+        const bd = document.getElementById("catBreakdown");
+        const rowsHtml = categories
+          .map((c) => {
+            const n = countRatedInCategory(c.slug);
+            if (n === 0) return "";
+            return `<div class="cat-breakdown-row"><span><strong>${c.name}</strong></span><span>${n} / ${c.count}</span></div>`;
+          })
+          .filter(Boolean)
+          .join("");
+        bd.innerHTML = rowsHtml || '<div style="color:#7c6b64;">Henüz hiç ürün puanlanmadı.</div>';
+
+        document.getElementById("exportPreview").value = JSON.stringify(payload);
+      }
+
+      // Events
+      backCatsBtn.addEventListener("click", renderHome);
+      document.getElementById("returnHomeBtn").addEventListener("click", renderHome);
+      exportTopBtn.addEventListener("click", () => renderExport());
+      document.getElementById("homeExportBtn").addEventListener("click", () => renderExport());
+
+      document.querySelectorAll(".rate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => recordScore(btn.dataset.score));
+      });
+
+      undoBtn.addEventListener("click", () => {
+        if (historyStack.length === 0) return;
+        const lastId = historyStack.pop();
+        delete ratings[lastId];
+        saveRatings(ratings);
+        showToast("Son puan geri alındı");
+        renderStage();
+      });
+
+      document.getElementById("zoomBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        lightboxImg.src = productImg.src;
+        lightbox.classList.remove("hidden");
+      });
+      lightbox.addEventListener("click", () => lightbox.classList.add("hidden"));
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        const payload = buildExportPayload();
+        if (payload.rated_count === 0) return showToast("Önce birkaç ürün puanla!");
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `puanlar_${payload.rated_count}_urun.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("puanlar.json indirildi!");
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        const box = document.getElementById("exportPreview");
+        if (Object.keys(ratings).length === 0) return showToast("Önce birkaç ürün puanla!");
+        try {
+          await navigator.clipboard.writeText(box.value);
+          showToast("Sonuç kodu kopyalandı! WhatsApp'a yapıştırabilirsin.");
+        } catch (_) {
+          box.select();
+          document.execCommand("copy");
+          showToast("Sonuç kodu kopyalandı!");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (stageScreen.classList.contains("hidden")) return;
+        if (e.key >= "1" && e.key <= "5") recordScore(Number(e.key));
+        if (e.key === "z" || e.key === "Z" || e.key === "Backspace") undoBtn.click();
+      });
+
+      // Touch swipe
+      let startX = 0;
+      let dragging = false;
+      cardShell.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        dragging = true;
+        cardShell.style.transition = "none";
+      }, { passive: true });
+      cardShell.addEventListener("touchmove", (e) => {
+        if (!dragging) return;
+        const dx = e.touches[0].clientX - startX;
+        cardShell.style.transform = `translateX(${dx * 0.65}px) rotate(${dx * 0.03}deg)`;
+        if (dx > 50) {
+          swipeStamp.textContent = "Beğendim (4)";
+          swipeStamp.style.color = "#226b48";
+          swipeStamp.style.opacity = Math.min(0.85, (dx - 40) / 90);
+        } else if (dx < -50) {
+          swipeStamp.textContent = "Hiç değil (1)";
+          swipeStamp.style.color = "#9f3a41";
+          swipeStamp.style.opacity = Math.min(0.85, (-dx - 40) / 90);
+        } else {
+          swipeStamp.style.opacity = "0";
+        }
+      }, { passive: true });
+      cardShell.addEventListener("touchend", (e) => {
+        if (!dragging) return;
+        dragging = false;
+        cardShell.style.transition = "transform 0.2s ease, opacity 0.2s ease";
+        const dx = e.changedTouches[0].clientX - startX;
+        if (dx > 95) recordScore(4);
+        else if (dx < -95) recordScore(1);
+        else {
+          cardShell.style.transform = "translateX(0px) rotate(0deg)";
+          swipeStamp.style.opacity = "0";
+        }
+      });
+
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
